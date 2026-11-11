@@ -35,9 +35,14 @@ def _risk(persona: Persona, assumption: str, value: str) -> Risk:
         likelihood = max(1, likelihood - 1)
     if any(term in low for term in ("global", "all", "10,000", "enterprise")):
         likelihood = min(5, likelihood + 1)
-    return Risk(_id(persona.name, assumption, title), persona.name, title, mechanism, likelihood, impact, owner, mitigation, assumption)
+    return Risk(
+        _id(persona.name, assumption, title), persona.name, title, mechanism,
+        likelihood, impact, owner, mitigation, assumption, True,
+        persona.private_context, f"persona:{persona.name}:private_context",
+    )
 
 
 def propose(persona: Persona, brief: LaunchBrief) -> list[Risk]:
     """One mechanism-bearing risk per named assumption keeps output auditable."""
     return [_risk(persona, key, value) for key, value in sorted(brief.assumptions.items())]
+

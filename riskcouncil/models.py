@@ -30,6 +30,8 @@ class Risk:
     mitigation: str
     assumption: str
     hypothesis: bool = True
+    private_evidence: str = ""
+    private_evidence_source: str = ""
 
     @property
     def score(self) -> int:
@@ -49,3 +51,4 @@ class PremortemResult:
     brief: LaunchBrief
     risks: list[Risk] = field(default_factory=list)
     notes: list[DebateNote] = field(default_factory=list)
+

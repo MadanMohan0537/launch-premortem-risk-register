@@ -8,6 +8,7 @@ def markdown_report(
     brief: LaunchBrief, risks: list[Risk], comparison: dict, intervention: dict,
     cards: list[FalsificationCard] | None = None,
     falsification: dict | None = None,
+    distinctness: dict | None = None,
 ) -> str:
     lines = [f"# {brief.name} premortem", "", brief.summary, "", "## Risk register", "", "| Score | Risk | Mechanism | Owner | Mitigation |", "|---:|---|---|---|---|"]
     for risk in sorted(risks, key=lambda r: (-r.score, r.title)):
@@ -27,6 +28,14 @@ def markdown_report(
         lines += [
             f"- Falsification retire candidates: {falsification['retire_candidates']}/{falsification['cards']}",
             f"- Resolved per review hour: {falsification['resolved_per_review_hour']}",
+        ]
+    if distinctness:
+        candidate = distinctness["candidate"]
+        lines += [
+            f"- Persona distinctness audit: {distinctness['recommendation']}",
+            f"- Cross-persona redundant pairs: {candidate['redundant_pairs']}/{candidate['pair_denominator']}",
+            f"- Private-evidence provenance coverage: {distinctness['private_evidence']['coverage']}",
+            f"- Human-list recall preserved: {distinctness['recall_guard']['preserved']}",
         ]
     lines += ["", "> Generated risks are hypotheses for review, not predictions or professional advice."]
     return "\n".join(lines) + "\n"

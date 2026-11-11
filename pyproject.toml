@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "riskcouncil"
-version = "0.1.0"
-description = "Structured multi-perspective launch premortems"
+version = "0.2.0"
+description = "Auditable multi-perspective launch premortems"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
@@ -17,3 +17,4 @@ riskcouncil = "riskcouncil.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["riskcouncil*"]
+

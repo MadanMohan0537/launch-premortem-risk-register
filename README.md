@@ -22,8 +22,9 @@ Premortems are often skipped, socially constrained, or reduced to generic statem
 - Reproducible synthetic Atlas launch fixture.
 - **P1 assumption intervention:** change one launch premise and verify linked risks change while unchanged assumptions act as controls.
 - **P2 risk falsification cards:** attach a scoped disconfirming test, metric threshold, minimum sample, power note, and decision deadline to every risk; never treat weak evidence as safety.
+- **Persona distinctness audit:** compare cross-persona mechanism overlap against a deliberately collapsed control, verify private-evidence provenance, and block novelty gains that reduce human-list recall.
 
-Real LLM adapters, hosted collaboration, blind reviewer collection, historical-incident benchmarks, persona-distinctness audits, and organizational postmortem ingestion are planned—not implemented.
+Real LLM adapters, hosted collaboration, blind reviewer collection, historical-incident benchmarks, and organizational postmortem ingestion are planned—not implemented.
 
 ## Quick start
 
@@ -53,6 +54,7 @@ flowchart TD
     E --> F[Assumption intervention]
     E --> G[Falsification cards]
     G --> H[Retire, keep, or insufficient evidence]
+    E --> I[Persona distinctness audit]
 ```
 
 ## P1 experiment
@@ -87,6 +89,21 @@ A passing threshold is not enough: a sample below the declared minimum or
 evidence from another launch scope returns insufficient evidence. Retirement
 remains a human decision; RiskCouncil only produces candidates.
 
+## Persona distinctness experiment
+
+The audit compares the shipped eight-risk register with a deliberately collapsed
+control that replaces every mechanism with the same generic sentence. For each
+assumption it evaluates every cross-persona pair, so the denominator is explicit:
+four personas across two assumptions produce twelve comparisons. The fixture
+requires the candidate redundancy rate to be strictly lower than the control,
+all eight risks to carry exact registered private-context provenance, and
+human-list recall to stay at or above the control's recall.
+
+The fixture passes those structural gates. This does not prove that the personas
+reason differently: lexical overlap misses paraphrases, exact evidence attachment
+does not prove the evidence caused the output, and the three-item authored human
+list is not a real-world recall benchmark.
+
 ## Demo output
 
 The baseline generates eight validated register rows and twenty-four debate notes. Against a three-item synthetic human list, it reports the matched count, recall, and agent risks absent from that list. These numbers are demonstrations over authored fixtures, not evidence of superior facilitation.
@@ -99,14 +116,15 @@ The baseline generates eight validated register rows and twenty-four debate note
 - Likelihood and impact remain visible ordinal judgments, not false probabilities.
 - The deterministic engine makes tests free and repeatable; model adapters can be evaluated later without changing the contract.
 - Falsification thresholds and sample sizes are authored assumptions, not guarantees of statistical power.
+- The distinctness gate rewards lower lexical redundancy only when documented-cause recall is preserved; it does not reward novelty by itself.
 
 See [the method and limitations](docs/METHOD.md) and [the rigorous backlog](docs/BACKLOG.md).
 
 ## Repository structure
 
 ```text
-riskcouncil/       personas, debate, moderation, comparison, falsification, reporting
-tests/             deterministic workflow and intervention tests
+riskcouncil/       personas, debate, moderation, comparison, falsification, distinctness, reporting
+tests/             deterministic workflow, intervention, falsification, and audit tests
 data/              documented synthetic launch fixture
 docs/              method, limitations, and evidence-driven backlog
 .github/           CI for Python 3.11–3.13

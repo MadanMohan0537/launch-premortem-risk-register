@@ -18,6 +18,16 @@ hours, versus zero mechanically resolved risks in a plain register. That
 demonstrates workflow arithmetic only. It is not evidence that the tests are
 cheap, adequately powered, or useful in a real launch.
 
+The persona-distinctness audit groups risks by assumption and enumerates every
+cross-persona pair. It compares lexical mechanism similarity with a frozen
+collapsed-mechanism control, verifies that each risk carries the exact private
+context and registered source for its persona, and applies a recall floor based
+on the same frozen human list. The gate passes only when redundancy strictly
+improves, provenance coverage is complete, and recall is preserved. SHA-256
+digests make the attached evidence auditable without duplicating private context
+in the report. This is a contract test for the pipeline, not a causal test of
+persona reasoning.
+
 Important limitations:
 
 - Generated risks are hypotheses, not forecasts, legal advice, or substitutes for affected experts.
@@ -28,4 +38,7 @@ Important limitations:
 - Human-baseline comparison is sensitive to wording and the completeness of the human list.
 - Falsification thresholds, review hours, and sample sizes are synthetic inputs, not measured operating results.
 - A retirement candidate means only that declared evidence passed its declared test; hidden mechanisms and weak test power can remain.
+- Lexical distinctness can miss paraphrases and overvalue unusual wording; the collapsed control is deliberately weak.
+- Exact evidence provenance proves attachment, not causal use. A counterfactual evidence-use test remains planned.
+- The recall guard inherits omissions and wording sensitivity from its small authored human list.
 
