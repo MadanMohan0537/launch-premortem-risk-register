@@ -28,6 +28,16 @@ digests make the attached evidence auditable without duplicating private context
 in the report. This is a contract test for the pipeline, not a causal test of
 persona reasoning.
 
+The evidence citation ledger registers exact spans from the brief summary and
+named assumptions, including character offsets and SHA-256 digests. For each
+validated risk, it separates the parenthesized assumption premise from the
+generated causal mechanism. Exact premise text is linked to its source span;
+mechanism text not present in the supplied brief is placed in an unsupported
+review queue. Unsupported means absent from the supplied brief, not false. A
+frozen injected regulator-ban claim checks that the queue detects a known
+unsupported claim and reports the 1/1 denominator. Review load is an authored
+three-minute estimate per unsupported mechanism, not observed reviewer effort.
+
 Important limitations:
 
 - Generated risks are hypotheses, not forecasts, legal advice, or substitutes for affected experts.
@@ -41,4 +51,7 @@ Important limitations:
 - Lexical distinctness can miss paraphrases and overvalue unusual wording; the collapsed control is deliberately weak.
 - Exact evidence provenance proves attachment, not causal use. A counterfactual evidence-use test remains planned.
 - The recall guard inherits omissions and wording sensitivity from its small authored human list.
+- Exact citation matching misses paraphrases and does not verify that a cited source is true or causally relevant.
+- Unsupported labels identify missing brief evidence only; they are not fact-checking or falsity judgments.
+- The seeded 1/1 detection result verifies a deterministic workflow path, not general unsupported-claim recall.
 

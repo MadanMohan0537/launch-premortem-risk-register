@@ -12,6 +12,7 @@ from .falsification import (
     EvidenceResult, build_cards, falsification_experiment, validate_cards,
 )
 from .distinctness import audit_persona_distinctness, collapsed_mechanism_control
+from .citations import build_citation_ledger, citation_detection_experiment
 
 
 def run_demo() -> dict:
@@ -43,6 +44,8 @@ def run_demo() -> dict:
             "2026-11-10", 0.5,
         ))
     falsification = falsification_experiment(cards, evidence)
+    citations = build_citation_ledger(baseline_brief, baseline)
+    citation_experiment = citation_detection_experiment(baseline_brief, baseline)
     return {
         "brief": baseline_brief,
         "risk_count": len(baseline),
@@ -54,9 +57,11 @@ def run_demo() -> dict:
         "falsification_cards": [card.to_dict() for card in cards],
         "falsification_errors": validate_cards(cards, baseline),
         "falsification_experiment": falsification,
+        "citation_ledger": citations,
+        "citation_detection_experiment": citation_experiment,
         "markdown": markdown_report(
             baseline_brief, baseline, comparison, intervention, cards,
-            falsification, distinctness,
+            falsification, distinctness, citations,
         ),
     }
 

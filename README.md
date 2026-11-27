@@ -23,6 +23,7 @@ Premortems are often skipped, socially constrained, or reduced to generic statem
 - **P1 assumption intervention:** change one launch premise and verify linked risks change while unchanged assumptions act as controls.
 - **P2 risk falsification cards:** attach a scoped disconfirming test, metric threshold, minimum sample, power note, and decision deadline to every risk; never treat weak evidence as safety.
 - **Persona distinctness audit:** compare cross-persona mechanism overlap against a deliberately collapsed control, verify private-evidence provenance, and block novelty gains that reduce human-list recall.
+- **Evidence citation ledger:** split premise evidence from generated mechanism claims, link exact brief spans with offsets and digests, mark uncited claims unsupported, and expose review-load denominators.
 
 Real LLM adapters, hosted collaboration, blind reviewer collection, historical-incident benchmarks, and organizational postmortem ingestion are planned—not implemented.
 
@@ -55,6 +56,7 @@ flowchart TD
     E --> G[Falsification cards]
     G --> H[Retire, keep, or insufficient evidence]
     E --> I[Persona distinctness audit]
+    E --> J[Evidence citation ledger]
 ```
 
 ## P1 experiment
@@ -104,6 +106,22 @@ reason differently: lexical overlap misses paraphrases, exact evidence attachmen
 does not prove the evidence caused the output, and the three-item authored human
 list is not a real-world recall benchmark.
 
+## Evidence citation experiment
+
+The ledger separates each risk's brief premise from its generated causal
+mechanism. On the frozen eight-risk register it produces 16 claim records:
+
+| Claim status | Count | Meaning |
+|---|---:|---|
+| Exact brief citation | 8 | The assumption value appears in a named brief span |
+| Unsupported | 8 | The generated mechanism is absent from the supplied brief and needs review |
+
+Every source span includes a field path, character offsets, exact text, and a
+SHA-256 digest. At an authored three minutes per unsupported claim, the review
+estimate is 24 minutes. A seeded unsupported regulator-ban sentence is detected
+1/1. “Unsupported” never means false; exact citation presence also does not
+prove that the source itself is true or that the causal inference is valid.
+
 ## Demo output
 
 The baseline generates eight validated register rows and twenty-four debate notes. Against a three-item synthetic human list, it reports the matched count, recall, and agent risks absent from that list. These numbers are demonstrations over authored fixtures, not evidence of superior facilitation.
@@ -117,14 +135,15 @@ The baseline generates eight validated register rows and twenty-four debate note
 - The deterministic engine makes tests free and repeatable; model adapters can be evaluated later without changing the contract.
 - Falsification thresholds and sample sizes are authored assumptions, not guarantees of statistical power.
 - The distinctness gate rewards lower lexical redundancy only when documented-cause recall is preserved; it does not reward novelty by itself.
+- Citation status is deliberately narrow: exact brief support is auditable, while paraphrases and external evidence require human review.
 
 See [the method and limitations](docs/METHOD.md) and [the rigorous backlog](docs/BACKLOG.md).
 
 ## Repository structure
 
 ```text
-riskcouncil/       personas, debate, moderation, comparison, falsification, distinctness, reporting
-tests/             deterministic workflow, intervention, falsification, and audit tests
+riskcouncil/       personas, debate, moderation, comparison, falsification, distinctness, citations, reporting
+tests/             deterministic workflow, intervention, falsification, distinctness, and citation tests
 data/              documented synthetic launch fixture
 docs/              method, limitations, and evidence-driven backlog
 .github/           CI for Python 3.11–3.13

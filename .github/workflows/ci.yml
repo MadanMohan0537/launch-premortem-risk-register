@@ -19,5 +19,5 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: |
           riskcouncil --markdown premortem.md --json premortem.json
-          python -c "import json; r=json.load(open('premortem.json')); x=r['falsification_experiment']; d=r['distinctness_audit']; assert x['cards'] == 8; assert x['retire_candidates'] == 4; assert not r['falsification_errors']; assert d['recommendation'] == 'pass'; assert d['candidate']['pair_denominator'] == 12; assert d['candidate']['redundancy_rate'] < d['baseline']['redundancy_rate']; assert d['private_evidence']['coverage'] == 1.0; assert d['recall_guard']['preserved']"
+          python -c "import json; r=json.load(open('premortem.json')); x=r['falsification_experiment']; d=r['distinctness_audit']; c=r['citation_ledger']; e=r['citation_detection_experiment']; assert x['cards'] == 8; assert x['retire_candidates'] == 4; assert not r['falsification_errors']; assert d['recommendation'] == 'pass'; assert d['candidate']['pair_denominator'] == 12; assert d['candidate']['redundancy_rate'] < d['baseline']['redundancy_rate']; assert d['private_evidence']['coverage'] == 1.0; assert d['recall_guard']['preserved']; assert c['risks_with_cited_premise'] == 8; assert c['unsupported_claims'] == 8; assert e['detected_seeded_claims'] == e['seeded_unsupported_claims'] == 1"
 
