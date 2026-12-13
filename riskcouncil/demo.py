@@ -13,6 +13,7 @@ from .falsification import (
 )
 from .distinctness import audit_persona_distinctness, collapsed_mechanism_control
 from .citations import build_citation_ledger, citation_detection_experiment
+from .facilitation import evaluate_facilitation_budget
 
 
 def run_demo() -> dict:
@@ -46,6 +47,9 @@ def run_demo() -> dict:
     falsification = falsification_experiment(cards, evidence)
     citations = build_citation_ledger(baseline_brief, baseline)
     citation_experiment = citation_detection_experiment(baseline_brief, baseline)
+    facilitation = evaluate_facilitation_budget(
+        baseline_debate.notes, baseline, human,
+    )
     return {
         "brief": baseline_brief,
         "risk_count": len(baseline),
@@ -59,9 +63,10 @@ def run_demo() -> dict:
         "falsification_experiment": falsification,
         "citation_ledger": citations,
         "citation_detection_experiment": citation_experiment,
+        "facilitation_budget": facilitation,
         "markdown": markdown_report(
             baseline_brief, baseline, comparison, intervention, cards,
-            falsification, distinctness, citations,
+            falsification, distinctness, citations, facilitation,
         ),
     }
 

@@ -10,6 +10,7 @@ def markdown_report(
     falsification: dict | None = None,
     distinctness: dict | None = None,
     citations: dict | None = None,
+    facilitation: dict | None = None,
 ) -> str:
     lines = [f"# {brief.name} premortem", "", brief.summary, "", "## Risk register", "", "| Score | Risk | Mechanism | Owner | Mitigation |", "|---:|---|---|---|---|"]
     for risk in sorted(risks, key=lambda r: (-r.score, r.title)):
@@ -43,6 +44,12 @@ def markdown_report(
             f"- Premise citation coverage: {citations['risks_with_cited_premise']}/{citations['risk_denominator']}",
             f"- Unsupported mechanism claims queued: {citations['unsupported_claims']}/{citations['claim_denominator']}",
             f"- Estimated citation-review minutes: {citations['estimated_review_minutes']}",
+        ]
+    if facilitation:
+        lines += [
+            f"- Facilitation budget: {facilitation['recommendation']} after {facilitation['stop_after_round']}",
+            f"- Recall guard preserved: {facilitation['recall_guard_preserved']}",
+            f"- Estimated review minutes saved: {facilitation['review_minutes_saved']}",
         ]
     lines += ["", "> Generated risks are hypotheses for review, not predictions or professional advice."]
     return "\n".join(lines) + "\n"

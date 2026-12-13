@@ -24,6 +24,7 @@ Premortems are often skipped, socially constrained, or reduced to generic statem
 - **P2 risk falsification cards:** attach a scoped disconfirming test, metric threshold, minimum sample, power note, and decision deadline to every risk; never treat weak evidence as safety.
 - **Persona distinctness audit:** compare cross-persona mechanism overlap against a deliberately collapsed control, verify private-evidence provenance, and block novelty gains that reduce human-list recall.
 - **Evidence citation ledger:** split premise evidence from generated mechanism claims, link exact brief spans with offsets and digests, mark uncited claims unsupported, and expose review-load denominators.
+- **Facilitation budget:** measure round-level novel/actionable risk yield, require a fixed human-list recall floor before stopping, and compare estimated review minutes with the complete fixed-round baseline.
 
 Real LLM adapters, hosted collaboration, blind reviewer collection, historical-incident benchmarks, and organizational postmortem ingestion are planned—not implemented.
 
@@ -57,6 +58,7 @@ flowchart TD
     G --> H[Retire, keep, or insufficient evidence]
     E --> I[Persona distinctness audit]
     E --> J[Evidence citation ledger]
+    E --> K[Facilitation budget]
 ```
 
 ## P1 experiment
@@ -122,6 +124,21 @@ estimate is 24 minutes. A seeded unsupported regulator-ban sentence is detected
 1/1. “Unsupported” never means false; exact citation presence also does not
 prove that the source itself is true or that the causal inference is valid.
 
+## Facilitation-budget experiment
+
+The frozen debate contains eight notes in each of three rounds. Proposal yields
+eight validated risks; rebuttal adds no new register rows but preserves the
+complete fixture's 2/3 documented-cause recall. With a predeclared 0.25 marginal
+yield floor, at least two completed rounds, and 0.5 authored review minutes per
+note, the evaluator recommends stopping after rebuttal: 16 rather than 24 notes,
+or 8 rather than 12 estimated minutes. A seeded customer warning introduced
+only during concession blocks the early stop because the recall floor has not
+yet been reached.
+
+These are workflow arithmetic results on an authored fixture. The small human
+list is incomplete, note time is not observed, and zero new rows does not mean a
+round has no deliberative value.
+
 ## Demo output
 
 The baseline generates eight validated register rows and twenty-four debate notes. Against a three-item synthetic human list, it reports the matched count, recall, and agent risks absent from that list. These numbers are demonstrations over authored fixtures, not evidence of superior facilitation.
@@ -136,14 +153,15 @@ The baseline generates eight validated register rows and twenty-four debate note
 - Falsification thresholds and sample sizes are authored assumptions, not guarantees of statistical power.
 - The distinctness gate rewards lower lexical redundancy only when documented-cause recall is preserved; it does not reward novelty by itself.
 - Citation status is deliberately narrow: exact brief support is auditable, while paraphrases and external evidence require human review.
+- The facilitation gate inherits every omission and wording bias in its authored recall list.
 
 See [the method and limitations](docs/METHOD.md) and [the rigorous backlog](docs/BACKLOG.md).
 
 ## Repository structure
 
 ```text
-riskcouncil/       personas, debate, moderation, comparison, falsification, distinctness, citations, reporting
-tests/             deterministic workflow, intervention, falsification, distinctness, and citation tests
+riskcouncil/       personas, debate, moderation, comparison, falsification, distinctness, citations, facilitation, reporting
+tests/             deterministic workflow, intervention, falsification, distinctness, citation, and facilitation tests
 data/              documented synthetic launch fixture
 docs/              method, limitations, and evidence-driven backlog
 .github/           CI for Python 3.11–3.13

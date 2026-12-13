@@ -38,6 +38,16 @@ frozen injected regulator-ban claim checks that the queue detects a known
 unsupported claim and reports the 1/1 denominator. Review load is an authored
 three-minute estimate per unsupported mechanism, not observed reviewer effort.
 
+The facilitation budget evaluates propose, rebut, and concede in declared order.
+A risk counts as novel actionable yield only when its ID first appears and its
+register row passes validation. The first eligible stop must occur after at
+least two rounds, fall below a frozen 0.25 risks-per-note threshold, and match
+the complete fixed-round register's recall against the same human list. The
+fixture stops after rebuttal and saves eight notes, estimated as four minutes at
+an authored 0.5 minute per note. A late customer warning fixture verifies that
+recall loss blocks the stop. This does not measure real reviewer time or prove
+that concession has no value.
+
 Important limitations:
 
 - Generated risks are hypotheses, not forecasts, legal advice, or substitutes for affected experts.
@@ -54,4 +64,7 @@ Important limitations:
 - Exact citation matching misses paraphrases and does not verify that a cited source is true or causally relevant.
 - Unsupported labels identify missing brief evidence only; they are not fact-checking or falsity judgments.
 - The seeded 1/1 detection result verifies a deterministic workflow path, not general unsupported-claim recall.
+- Marginal yield counts new validated register rows, not insight quality inside rebuttals or concessions.
+- Facilitation savings use authored note-review time; no participant timing study has been run.
+- The stopping recall floor can preserve a benchmark while missing concerns absent from its small human list.
 
