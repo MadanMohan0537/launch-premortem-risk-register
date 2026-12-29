@@ -14,6 +14,7 @@ from .falsification import (
 from .distinctness import audit_persona_distinctness, collapsed_mechanism_control
 from .citations import build_citation_ledger, citation_detection_experiment
 from .facilitation import evaluate_facilitation_budget
+from .evidence_use import audit_evidence_use
 
 
 def run_demo() -> dict:
@@ -64,6 +65,8 @@ def run_demo() -> dict:
         "citation_ledger": citations,
         "citation_detection_experiment": citation_experiment,
         "facilitation_budget": facilitation,
+        "evidence_use_counterfactual": audit_evidence_use(
+            baseline_brief, DEFAULT_PERSONAS, "engineering", human),
         "markdown": markdown_report(
             baseline_brief, baseline, comparison, intervention, cards,
             falsification, distinctness, citations, facilitation,

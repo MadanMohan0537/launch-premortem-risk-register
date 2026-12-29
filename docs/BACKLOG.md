@@ -19,7 +19,12 @@ Shipped mechanics and proposed hypotheses are deliberately separated.
 | P3 | Reviewer disagreement ledger | One aggregate recall score hides whether reviewers disagree about a match. Store independent labels and adjudication without collapsing minority judgments. | Blind-review protocol, reviewer IDs | Every benchmark match exposes its label denominator and disagreement rate | Small panels can expose reviewer identity; adjudication adds cost | Planned |
 | P3 | Paraphrase challenge set | Token overlap can call semantic copies distinct. Add reviewed paraphrase pairs and calibrate a local semantic alternative. | Public sentence encoder or curated rules, labeled set | Recall redundant paraphrases at a frozen false-positive ceiling without a paid service | Model downloads add supply-chain and reproducibility risk | Planned |
 
-Next slice: evidence-use counterfactual. Remove one persona's private context,
-require its context-dependent mechanisms to change while unrelated controls
-remain stable, and retain the recall guard. Then preserve dissent through merge.
+The evidence-use counterfactual audit shipped; the existing templates do not
+pass it. Atlas changes 0/2 target mechanisms and 0/6 controls. This distinguishes
+attachment from observable sensitivity, not causal validity or answer quality.
+
+Next slice: preserve dissent through merge. Separately, plan a reviewed
+context-to-mechanism mapping: current templates attach context without using it.
+Require curated mappings and held-out controls; target mechanisms should change
+without unrelated changes or recall loss. Extra wording alone can game this audit.
 

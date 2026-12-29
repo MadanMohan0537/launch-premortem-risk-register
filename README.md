@@ -12,6 +12,12 @@ Premortems are often skipped, socially constrained, or reduced to generic statem
 
 ## Implemented scope
 
+The demo JSON includes an `evidence_use_counterfactual` audit: remove only
+engineering's private context, pair stable risk IDs, and check mechanism
+changes and frozen human-list recall. Atlas exposes a gap: 0/2 target
+mechanisms change and 0/6 controls change, despite context provenance.
+An audit failure is diagnostic, not a CLI failure or a launch decision.
+
 - Four personas with distinct goals, private context, and forbidden moves.
 - Fixed propose, rebut, and concede rounds for reproducible debates.
 - Risk register with likelihood, impact, score, owner, mitigation, and hypothesis label.
